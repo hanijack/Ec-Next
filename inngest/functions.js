@@ -3,23 +3,30 @@ import { inngest } from "./client";
 
 export const userCreation = inngest.createFunction(
   { id: "user-create" },
-  { event: "clerk/user.created" },
+  { event: "webhook-integration/user.created" },
   async ({ event }) => {
-    const {data} = event;
-    await prisma.user.create({
-        data:{
-            id: data.id,
-            email:data.email_addresses[0].email_address,
-            name: data.first_name + " " + data.last_name,
-            image: data.image_url
-        }
-    })
+    try {
+        
+        const {data} = event;
+        console.log("Event received:", event.data);
+        const result = await prisma.user.create({
+            data:{
+                id: data.id,
+                email:data.email_addresses[0].email_address,
+                name: data.first_name + " " + data.last_name,
+                image: data.image_url
+            }
+        })
+        console.log("DB insert result:", result);
+    } catch (error) {
+        console.log("Error creating user:", error);
+    }
   },
 )
 
 export const userUpdation= inngest.createFunction(
     { id: "user-update" },
-    { event: "clerk/user.updated" },
+    { event: "webhook-integration/user.updated" },
     async ({ event }) => {
         const {data} = event;
         await prisma.user.update({
@@ -35,7 +42,7 @@ export const userUpdation= inngest.createFunction(
 
 export const userDeletion= inngest.createFunction(
     { id: "user-delete" },
-    { event: "clerk/user.deleted" },
+    { event: "webhook-integration/user.deleted" },
     async ({ event }) => {
         const {data} = event;
         await prisma.user.delete({
@@ -57,3 +64,10 @@ export const couponExpiration= inngest.createFunction(
         })
     }
 )
+export const logAllEvents = inngest.createFunction(
+  { id: "log-all" },
+  { event: "*" },
+  async ({ event }) => {
+    console.log("Function triggered:", event.name, event.data);
+  }
+);
