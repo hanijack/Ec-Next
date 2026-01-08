@@ -26,7 +26,7 @@ export async function GET(request){
                 }
             })
             let totalRevenue = 0
-            allOrders.array.forEach(order => {
+            allOrders.forEach(order => {
                 totalRevenue += order.total
             });
             const revenue = totalRevenue.toFixed(2)
