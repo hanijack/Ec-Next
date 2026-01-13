@@ -16,13 +16,13 @@ export async function POST(req) {
         const username = formData.get("username");
         const address = formData.get("address");
         const contact = formData.get("contact");
-        const discription = formData.get("description");
+        const description = formData.get("description");
         const email = formData.get("email");
         const image = formData.get("image");
 
 
 
-        if( !name || !username || !address || !contact || !discription || !email || !image){
+        if( !name || !username || !address || !contact || !description || !email || !image){
             return NextResponse.json({message:"All fields are required"}, {status:400});
         }
 
@@ -61,7 +61,7 @@ export async function POST(req) {
                 username:username.toLowerCase(),
                 address,
                 contact,
-                discription,
+                description,
                 email,
                 userId,
                 logo:optimizedImage
@@ -74,7 +74,7 @@ export async function POST(req) {
 
         return NextResponse.json({message:"Store created , waiting for approval"});
     } catch (error) {
-        return NextResponse.json({error:error.code || error.meassage },{status:400});
+        return NextResponse.json({error:error.code || error.message },{status:400});
     }
 }
 
@@ -90,7 +90,7 @@ export async function GET(req) {
         }
         return NextResponse.json({status:"not registered"})
     } catch (error) {
-        return NextResponse,json({error:error.code || error.meassage },{status:400});
+        return NextResponse.json({error:error.code || error.message },{status:400});
 
     }
 }

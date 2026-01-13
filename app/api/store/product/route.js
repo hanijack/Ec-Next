@@ -11,7 +11,8 @@ import { NextResponse } from "next/server";
 export async function POST(req) {
     try {
         const { userId } = getAuth(req);
-        const storeId = isSeller(userId)
+        const storeId = await isSeller(userId)
+        console.log("storeId from isSeller:", storeId);
 
         if(!storeId){
             return NextResponse({error :"Unauthorized"}, {status:401});
@@ -53,7 +54,7 @@ export async function POST(req) {
                 price,
                 category,
                 images:imagesUrls,
-                storeId
+                storeId:storeId
             }
         })
         return NextResponse.json({message:"Product created successfully"});

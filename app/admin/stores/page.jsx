@@ -29,7 +29,7 @@ export default function AdminStores() {
     const toggleIsActive = async (storeId) => {
         try {
              const token = await getToken()
-            const {data} =await apiclient.post("/api/admin/change-store" ,{storeId}, {headers:{Authorization:`Bearer ${token}`}})
+            const {data} =await apiClient.post("/api/admin/change-store" ,{storeId}, {headers:{Authorization:`Bearer ${token}`}})
             await fetchStores()
             toast.success(data.message)
 

@@ -30,7 +30,7 @@ export default function PublicLayout({ children }) {
 
      useEffect(()=>{
         if(user){
-            dispatch(uploadCart(getToken))
+            dispatch(uploadCart({getToken}))
         }
     },[cartItems])
 

@@ -7,13 +7,12 @@ import { useSelector } from "react-redux"
 
  function ShopContent() {
 
-    // get query params ?search=abc
     const searchParams = useSearchParams()
     const search = searchParams.get('search')
     const router = useRouter()
 
     const products = useSelector(state => state.product.list)
-
+    console.log(products)
     const filteredProducts = search
         ? products.filter(product =>
             product.name.toLowerCase().includes(search.toLowerCase())

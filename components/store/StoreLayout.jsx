@@ -21,7 +21,7 @@ const StoreLayout = ({ children }) => {
         const token = await getToken()
         const {data}= await apiClient.get("/api/store/seller-auth", {headers:{Authorization:`Bearer ${token}`}})
         setIsSeller(data.isSeller)
-        setStoreInfo(data.storeInfo)
+        setStoreInfo(data.sellerInfo)
      } catch (error) {
         toast.error(error.response?.data.error||error.message)
      }

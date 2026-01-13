@@ -54,9 +54,9 @@ export default function StoreAddProduct() {
       Object.keys(images).forEach((key) => {
         images[key] && formData.append("images", images[key]);
       });
-      const { data } = apiClient.post(
+      const { data } =await apiClient.post(
         "/api/store/product",
-        { formData },
+        formData ,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       toast.success(data.message);

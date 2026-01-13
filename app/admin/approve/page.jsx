@@ -27,7 +27,7 @@ export default function AdminApprove() {
     const handleApprove = async ({ storeId, status }) => {
         try {
             const token = await getToken()
-            const {data} = await apiclient.post("/api/admin/approve-store" , {storeId , status},{headers:{Authorization:`Bearer ${token}`}})
+            const {data} = await apiClient.post("/api/admin/approve-store" , {storeId , status},{headers:{Authorization:`Bearer ${token}`}})
             toast.success(data.message)
             await fetchStores()
         } catch (error) {

@@ -25,7 +25,7 @@ export default function CreateStore() {
         email: "",
         contact: "",
         address: "",
-        image: ""
+        image: null
     })
 
     const onChangeHandler = (e) => {
@@ -77,7 +77,9 @@ export default function CreateStore() {
             formData.append("contact", storeInfo.contact)
             formData.append("address", storeInfo.address)
             formData.append("image", storeInfo.image)
-
+            if(!storeInfo.image){
+                return toast.error("Store logo is required")
+            }
             const {data}= await apiClient.post("/api/store/create" , formData, {headers:{Authorization:`Bearer ${token}`}})
             toast.success(data.message)
             await fetchSellerStatus()
